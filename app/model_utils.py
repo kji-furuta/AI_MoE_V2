@@ -361,9 +361,9 @@ def load_model_and_tokenizer(
                     logger.info(f"GPU {i}: Total {gpu_memory:.1f}GB, Allocated {allocated_gb}GB (95%)")
                 else:
                     # それ以外のGPUは90%を使用
-                    allocated_gb = int(gpu_memory * 0.95)
+                    allocated_gb = int(gpu_memory * 1.00)
                     max_memory[i] = f"{allocated_gb}GB"
-                    logger.info(f"GPU {i}: Total {gpu_memory:.1f}GB, Allocated {allocated_gb}GB (90%)")
+                    logger.info(f"GPU {i}: Total {gpu_memory:.1f}GB, Allocated {allocated_gb}GB (95%)")
             
             # CPUメモリも設定
             max_memory["cpu"] = "100GB"
